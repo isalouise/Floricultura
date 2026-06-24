@@ -1,0 +1,314 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fcf8f8;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+.hidden { display: none !important; }
+
+/* Cabeçalho */
+header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #d45d79;
+}
+
+nav a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+nav button {
+    background-color: #d45d79;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background-color: #b33951;
+}
+
+/* Banner Principal */
+.hero {
+    background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url('lili.png') no-repeat center/cover;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.btn-principal {
+    background-color: #f17827;
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(228, 86, 20, 0.3);
+}
+
+/* NOVA SEÇÃO: ESTILIZAÇÃO DA BARRA DE CHATBOT ESTILO PESQUISA */
+.barra-chatbot-container {
+    background-color: #fff;
+    padding: 25px 5%;
+    border-bottom: 1px solid #f0e4e6;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.interface-chatbot {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fffcfd;
+    border: 2px solid #f5d6dd;
+    border-radius: 30px;
+    padding: 10px 25px;
+    box-shadow: 0 4px 15px rgba(212, 93, 121, 0.05);
+}
+
+.chat-status-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    color: #666;
+    padding: 5px 0;
+}
+
+.btn-chat-login {
+    background-color: #f17827;
+    color: white;
+    border: none;
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Estrutura do Chat Desbloqueado */
+.chat-ativo-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.topo-barra-chat {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.status-ia {
+    color: #f17827;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.historico-inline {
+    max-height: 120px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 0;
+}
+
+.chat-linha {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.chat-linha.u { color: #4a2c3a; font-weight: 600; }
+.chat-linha.b { color: #555; background: #fff5f6; border-left: 3px solid #d45d79; }
+
+.linha-input-chat {
+    display: flex;
+    gap: 10px;
+}
+
+.linha-input-chat input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+    color: #333;
+}
+
+.linha-input-chat button {
+    background: #d45d79;
+    color: white;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Produtos */
+.produtos-container {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.produtos-container h2 {
+    margin-bottom: 40px;
+    color: #4a2c3a;
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card-produto {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+}
+
+/* PADRONIZAÇÃO DAS FOTOS DOS PRODUTOS */
+.foto-produto {
+    width: 100%;
+    height: 220px;        /* Fixa a altura padrão de todos os cards */
+    object-fit: cover;    /* Corta a imagem nas laterais/topo sem achatar */
+    border-radius: 10px;  /* Arredonda levemente os cantos da imagem */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.card-produto h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.card-produto p {
+    color: #f17827;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.btn-comprar {
+    width: 100%;
+    background: transparent;
+    border: 2px solid #d45d79;
+    color: #d45d79;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: auto;    /* Garante que o botão fique sempre alinhado embaixo */
+}
+
+.btn-comprar:hover {
+    background: #d45d79;
+    color: white;
+}
+
+/* Modal de Login */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudo-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+}
+
+.fechar {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 24px; cursor: pointer;
+}
+
+#form-login input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.btn-enviar {
+    width: 100%;
+    background: #d45d79;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.error-box {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}

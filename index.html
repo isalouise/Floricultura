@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floricultura LilyBloom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Lily Bloom</div>
+        <nav>
+            <a href="#home">Início</a>
+            <a href="#produtos">Produtos</a>
+            <button id="login-nav-btn" onclick="abrirModal()">Entrar / Chat</button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Leve a beleza da natureza para sua casa</h1>
+        <p>As flores mais frescas e arranjos exclusivos com entrega rápida.</p>
+        <a href="#produtos" class="btn-principal">Ver Catálogo</a>
+    </section>
+
+    <section class="barra-chatbot-container">
+        <div class="interface-chatbot">
+            
+            <div id="chat-bloqueado" class="chat-status-info">
+                <span>Precisa de ajuda para escolher ou tirar dúvidas? <strong>Faça login</strong> para ativar nossa IA Assistente.</span>
+                <button onclick="abrirModal()" class="btn-chat-login">Identificar-se</button>
+            </div>
+
+            <div id="chat-desbloqueado" class="chat-ativo-container hidden">
+                <div class="topo-barra-chat">
+                    <span class="status-ia">● Assistente Virtual LilyBloom Ativo</span>
+                    <div id="historico-linhas-chat" class="historico-inline"></div>
+                </div>
+                <div class="linha-input-chat">
+                    <input type="text" id="input-mensagem" placeholder="Pergunte algo sobre nossas flores (ex: Qual o melhor arranjo para presente?)...">
+                    <button id="btn-enviar-chat" onclick="enviarMensagem()">Consultar IA</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+   <section id="produtos" class="produtos-container">
+        <h2>Nossos Arranjos Populares</h2>
+        <div class="grid-produtos">
+            
+             <div class="card-produto">
+                <img src="tulipa.png" alt="Tulipas do amor" class="foto-produto">
+                <h3>Tulipas do amor</h3>
+                <p>R$ 149,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Tulipas do amor')">Comprar</button>
+            </div>
+
+            <div class="card-produto">
+                <img src="rosas.png" alt="Buquê de rosas vermelhas" class="foto-produto">
+                <h3>Buquê de rosas vermelhas</h3>
+                <p>R$ 149,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Buquê de rosas vermelhas')">Comprar</button>
+            </div>
+            
+            <div class="card-produto">
+                <img src="rosabranca.png" alt="Buquê de rosas brancas" class="foto-produto">
+                <h3>Buquê de rosas brancas</h3>
+                <p>R$ 89,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Buquê de rosas brancas')">Comprar</button>
+            </div>
+            
+            <div class="card-produto">
+                <img src="campo.png" alt="Arranjo Primavera Misto" class="foto-produto">
+                <h3>Buquê Misto de Flores do Campo</h3>
+                <p>R$ 119,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Buquê Misto de Flores do Campo')">Comprar</button>
+            </div>
+
+            <div class="card-produto">
+                <img src="orquidea.png" alt="Orquídea em Vaso" class="foto-produto">
+                <h3>Orquídea em Vaso</h3>
+                <p>R$ 45,00</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Orquídea em Vaso')">Comprar</button>
+            </div>
+
+            <div class="card-produto">
+                <img src="lirio.png" alt="Lírio em Vaso" class="foto-produto">
+                <h3>Lírio em Vaso</h3>
+                <p>R$ 175,00</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Lírio em Vaso')">Comprar</button>
+            </div>
+
+            <div class="card-produto">
+                <img src="cesta.png" alt="Cesta de Café da Manhã" class="foto-produto">
+                <h3>Cesta de Café da Manhã</h3>
+                <p>R$ 59,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Cesta de Café da Manhã')">Comprar</button>
+            </div>
+
+             <div class="card-produto">
+                <img src="choco.png" alt="Caixa de Chocolates Artesanais" class="foto-produto">
+                <h3>Caixa de Chocolates Artesanais</h3>
+                <p>R$ 59,90</p>
+                <button class="btn-comprar" onclick="adicionarAoCarrinho('Caixa de Chocolates Artesanais')">Comprar</button>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="modal-login" class="modal">
+        <div class="conteudo-modal">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <h2 id="auth-title">Acesse sua Conta</h2>
+            <p id="auth-subtitle">Faça login para conversar com nosso suporte e IA.</p>
+            
+            <div id="error-message" class="error-box hidden"></div>
+
+            <form id="form-login" onsubmit="efetuarAutenticacao(event)">
+                <input type="text" id="reg-name" placeholder="Seu Nome (Apenas para Cadastro)" class="hidden">
+                <input type="email" id="auth-email" placeholder="Seu E-mail" required>
+                <input type="password" id="auth-password" placeholder="Sua Senha" required>
+                <button type="submit" id="btn-submit-auth" class="btn-enviar">Entrar</button>
+            </form>
+            <p id="toggle-auth" style="margin-top: 15px; font-size: 14px;">
+                Não tem conta? <span onclick="alternarAbas()" style="color: #d45d79; cursor: pointer; text-decoration: underline;">Cadastre-se aqui</span>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
